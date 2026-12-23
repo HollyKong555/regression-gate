@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="Regression Gate">
+  <defs>
+    <linearGradient id="g" x1="6" y1="4" x2="42" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4F46E5"/>
+      <stop offset="1" stop-color="#0D9488"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="3" width="42" height="42" rx="11" fill="url(#g)"/>
+  <path d="M24 10.5 35.5 14v9.2c0 6.5-4.5 11.4-11.5 14.3-7-2.9-11.5-7.8-11.5-14.3V14L24 10.5Z" fill="rgba(255,255,255,0.16)" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M17.8 24.2l4.2 4.2 8.3-8.6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

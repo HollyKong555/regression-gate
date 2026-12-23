@@ -1,0 +1,5 @@
+# 回归闸门：插入一个 Host 插件行，向模型注册 regression_gate 工具。
+# 行名称使用本包自己的导出子路径，由 profile 的 node_modules 解析。
+- insert:
+    - id: regression-gate
+      name: 'dsh-plugin-regression-gate/plugin'

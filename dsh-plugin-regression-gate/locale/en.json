@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Regression Gate",
+    "description": "Check a change against previously fixed bugs before merging or releasing, and get a per-bug review report.",
+    "detail": "docs/DETAIL.md"
+  }
+}

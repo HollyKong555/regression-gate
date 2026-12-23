@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "回归闸门",
+    "description": "提交或上线前检查代码改动是否会让已修复的 Bug 复现，并给出逐条复核报告。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}

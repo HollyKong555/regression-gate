@@ -1,0 +1,32 @@
+[
+  {
+    "id": "BUG-1042",
+    "title": "优惠券门槛未校验",
+    "glob": "src/coupon/**",
+    "func": "applyCoupon",
+    "sev": "high",
+    "date": "2026-11-03",
+    "symptom": "订单金额低于券门槛仍能抵扣，造成资损。",
+    "fix": "在 applyCoupon 中先校验门槛，不满足直接抛 COUPON_THRESHOLD。",
+    "test": "用 100 元门槛券下 80 元订单，应提示不满足门槛，下单接口返回 COUPON_THRESHOLD。",
+    "rules": [
+      { "type": "forbid", "re": false, "p": "const discount = coupon.amount;" },
+      { "type": "keep", "re": false, "p": "if (order.amount < coupon.threshold) throw new BizError('COUPON_THRESHOLD')" }
+    ]
+  },
+  {
+    "id": "BUG-1057",
+    "title": "已软删除订单仍出现在列表",
+    "glob": "src/order/list*.js",
+    "func": "listOrders",
+    "sev": "high",
+    "date": "2026-11-08",
+    "symptom": "客服在订单列表看到已软删除的订单并重复操作。",
+    "fix": "订单列表查询统一追加 deleted_at IS NULL 过滤。",
+    "test": "把一笔订单 deleted_at 置为当前时间，刷新列表和后台筛选都应查不到它。",
+    "rules": [
+      { "type": "forbid", "re": true, "p": "FROM\\s+orders\\b(?!.*deleted_at)" },
+      { "type": "keep", "re": false, "p": "deleted_at IS NULL" }
+    ]
+  }
+]

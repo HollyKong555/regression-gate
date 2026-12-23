@@ -1,0 +1,41 @@
+{
+  "name": "dsh-plugin-regression-gate",
+  "description": "Regression gate: check a change against previously fixed bugs before merging or releasing.",
+  "version": "1.7.0",
+  "icon": "./icon.svg",
+  "type": "module",
+  "main": "lib/index.js",
+  "scripts": {
+    "test": "node test/engine.test.mjs && node test/plugin.test.mjs"
+  },
+  "exports": {
+    ".": "./lib/index.js",
+    "./plugin": "./lib/plugin.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "icon.svg",
+    "locale/*.json",
+    "docs",
+    "examples",
+    "lib/index.js",
+    "lib/plugin.js",
+    "lib/engine.js",
+    "lib/report.js",
+    "lib/presets.js",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.2.1",
+    "@deepseek-ai/dsh-tools": "0.3.0-rc.3"
+  }
+}
